@@ -4,12 +4,12 @@ Passes SSH connections on to your hosts and ends every session that goes through
 
 Logins that don't go through the relay, such as passwords and static keys, stay under the host owner's control.
 
-**Image:** `ghcr.io/simault/ssh-relay:1.0.1` for linux/amd64 and linux/arm64. It runs as a non-root user and has no shell.
+**Image:** `ghcr.io/simault/ssh-relay:1.0.2` for linux/amd64 and linux/arm64. It runs as a non-root user and has no shell.
 
 ## Use it
 
 ```bash
-docker run --rm ghcr.io/simault/ssh-relay:1.0.1 --help
+docker run --rm ghcr.io/simault/ssh-relay:1.0.2 --help
 ```
 
 It needs a Simault server. Start one with the [quickstart](https://github.com/simault/releases#readme).
@@ -19,7 +19,7 @@ It needs a Simault server. Start one with the [quickstart](https://github.com/si
 You need [cosign](https://github.com/sigstore/cosign) 3 or later.
 
 ```bash
-cosign verify ghcr.io/simault/ssh-relay:1.0.1 \
+cosign verify ghcr.io/simault/ssh-relay:1.0.2 \
   --certificate-identity-regexp='^https://github.com/simault/releases/.github/workflows/publish-image.yml@' \
   --certificate-oidc-issuer='https://token.actions.githubusercontent.com'
 ```
@@ -29,7 +29,7 @@ cosign verify ghcr.io/simault/ssh-relay:1.0.1 \
 Each [release](https://github.com/simault/ssh-relay/releases) has the same image as a file:
 
 ```bash
-skopeo copy --all oci-archive:simault-ssh-relay-1.0.1-image.oci.tar docker://registry.example.com/simault/ssh-relay:1.0.1
+skopeo copy --all oci-archive:simault-ssh-relay-1.0.2-image.oci.tar docker://registry.example.com/simault/ssh-relay:1.0.2
 ```
 
 ## About this repository
